@@ -1,0 +1,110 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "chain": {
+      "type": "string",
+      "title": "Chain / network"
+    },
+    "txHash": {
+      "type": "string",
+      "title": "Transaction hash"
+    },
+    "blockNumber": {
+      "type": "string",
+      "title": "Block number"
+    },
+    "timestamp": {
+      "type": "string",
+      "title": "Timestamp (ISO)"
+    },
+    "contract": {
+      "type": "string",
+      "title": "NFT contract address"
+    },
+    "tokenId": {
+      "type": "string",
+      "title": "Token ID"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category (erc721 | erc1155 | native)"
+    },
+    "from": {
+      "type": "string",
+      "title": "From address"
+    },
+    "to": {
+      "type": "string",
+      "title": "To address"
+    },
+    "quantity": {
+      "type": "integer",
+      "title": "Token quantity (for ERC-1155)"
+    },
+    "collectionSlugOrName": {
+      "type": "string",
+      "title": "Collection slug / name (if resolvable)"
+    },
+    "estimatedPriceEth": {
+      "type": "number",
+      "title": "Estimated price (ETH) if available"
+    },
+    "marketplace": {
+      "type": "string",
+      "title": "Detected marketplace (OpenSea, LooksRare, Seaport, etc.)"
+    },
+    "metadata": {
+      "type": "object",
+      "title": "Token metadata / raw"
+    },
+    "note": {
+      "type": "string",
+      "title": "Notes / heuristics info"
+    },
+    "scrapedAt": {
+      "type": "string",
+      "title": "Scraped at (ISO)"
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["collectionSlugOrName", "tokenId", "from", "to", "estimatedPriceEth", "marketplace", "scrapedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "collectionSlugOrName": {
+            "label": "Collection",
+            "format": "text"
+          },
+          "tokenId": {
+            "label": "Token ID",
+            "format": "text"
+          },
+          "from": {
+            "label": "From",
+            "format": "text"
+          },
+          "to": {
+            "label": "To",
+            "format": "text"
+          },
+          "estimatedPriceEth": {
+            "label": "Est. price (ETH)",
+            "format": "number"
+          },
+          "marketplace": {
+            "label": "Marketplace",
+            "format": "text"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

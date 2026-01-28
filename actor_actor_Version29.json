@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "crypto-whale-nft-tracker-scraper",
+  "title": "Crypto \"Whale\" NFT Tracker Scraper",
+  "description": "Tracks large NFT transfers (whale activity) for specified wallet addresses and collections. Primary data source: Alchemy NFT transfer API (recommended). Falls back to listing transfers only if an API key is provided.",
+  "version": "0.0",
+  "meta": {
+    "templateId": "ai-generated-actor",
+    "generatedBy": "gpt-4o"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

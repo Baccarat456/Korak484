@@ -1,0 +1,78 @@
+{
+  "title": "Input schema of the Crypto \"Whale\" NFT Tracker Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startAddresses": {
+      "title": "Start wallet addresses",
+      "type": "array",
+      "description": "Wallet addresses to monitor for NFT transfers (checks transfers where the address is sender or receiver).",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "address": "0x0000000000000000000000000000000000000000"
+        }
+      },
+      "items": {
+        "type": "string"
+      }
+    },
+    "includeCollections": {
+      "title": "Include collections (optional)",
+      "type": "array",
+      "description": "If provided, only transfers for these contract addresses (or collection slugs) are recorded. Leave empty to include all NFT contracts.",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "minTokenQuantity": {
+      "title": "Min token quantity",
+      "type": "integer",
+      "description": "Minimum token quantity in a single transfer to be considered (helps find bulk transfers).",
+      "default": 1
+    },
+    "alchemyApiKey": {
+      "title": "Alchemy API key (recommended)",
+      "type": "string",
+      "description": "Alchemy API key for reliable NFT transfer events. If not provided the Actor will attempt limited scraping but results will be unreliable.",
+      "default": ""
+    },
+    "network": {
+      "title": "Network",
+      "type": "string",
+      "description": "Blockchain network to query (supported provider endpoints: mainnet, polygon, optimism, arbitrum).",
+      "default": "eth-mainnet",
+      "enum": [
+        "eth-mainnet",
+        "polygon-mainnet",
+        "optimism-mainnet",
+        "arbitrum-mainnet"
+      ]
+    },
+    "maxRequestsPerCrawl": {
+      "title": "Max requests per crawl",
+      "type": "integer",
+      "description": "Max HTTP requests the actor will make during the run.",
+      "default": 200
+    },
+    "maxTransfersPerAddress": {
+      "title": "Max transfers per address",
+      "type": "integer",
+      "description": "Cap number of transfer records fetched per watched address.",
+      "default": 200
+    },
+    "enrichWithOpenSea": {
+      "title": "Enrich with OpenSea (optional)",
+      "type": "boolean",
+      "description": "If true, attempt to fetch last sale / metadata via OpenSea's API for detected tokens (rate-limited and may require an API key).",
+      "default": false
+    },
+    "openSeaApiKey": {
+      "title": "OpenSea API key (optional)",
+      "type": "string",
+      "description": "API key for OpenSea (if you choose to enable enrichment).",
+      "default": ""
+    }
+  }
+}

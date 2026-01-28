@@ -1,0 +1,29 @@
+{
+  "name": "crypto-whale-nft-tracker-scraper",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Tracks NFT transfers involving specified wallet addresses (whales) using Alchemy's asset transfer RPC, with optional OpenSea enrichment.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.4.2",
+    "crawlee": "^3.13.8"
+  },
+  "devDependencies": {
+    "@apify/eslint-config": "^1.0.0",
+    "eslint": "^9.29.0",
+    "eslint-config-prettier": "^10.1.5",
+    "prettier": "^3.5.3"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "test": "echo 'Error: no tests yet' && exit 1"
+  },
+  "author": "It's not you it's me",
+  "license": "ISC"
+}
